@@ -139,7 +139,7 @@ object Updater {
                 }
                 app.startActivity(intent)
             } catch (e: Exception) {
-                log(app.getString(R.string.update_failed, e.message ?: e.javaClass.simpleName))
+                log(app.getString(R.string.update_download_failed, e.message ?: e.javaClass.simpleName))
             }
         }.start()
     }

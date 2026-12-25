@@ -274,5 +274,5 @@
     <string name="update_unreadable">Sürüm bilgisi okunamadı</string>
     <string name="update_connection_error">bağlantı hatası</string>
     <string name="update_corrupt">İndirilen dosya bozuk görünüyor, tekrar dene.</string>
-    <string name="update_failed">Güncelleme hatası: %1$s</string>
+    <string name="update_download_failed">Güncelleme hatası: %1$s</string>
 </resources>
