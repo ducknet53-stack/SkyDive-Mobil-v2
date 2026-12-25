@@ -246,4 +246,33 @@
     <string name="steps_load_failed">Couldn’t load the recorded steps.</string>
     <string name="no_steps">No steps were recorded for this task.</string>
     <string name="step_of">Step %1$d of %2$d\n\n%3$s</string>
+    <!-- Cursor overlay -->
+    <string name="cursor_tapping">tapping</string>
+    <string name="cursor_tapping_label">%1$s — tapping</string>
+    <string name="cursor_long_pressing">long-pressing</string>
+    <string name="cursor_long_pressing_label">%1$s — long-pressing</string>
+    <string name="cursor_swiping">swiping</string>
+    <string name="cursor_typing">typing</string>
+    <string name="cursor_waiting_tap">waiting for your tap</string>
+    <!-- In-app updates -->
+    <string name="update_section_title">Updates</string>
+    <string name="update_current_version">Current version: %1$s</string>
+    <string name="update_check_button">Check for updates</string>
+    <string name="update_checking">Checking…</string>
+    <string name="update_up_to_date">You are up to date (v%1$s).</string>
+    <string name="update_check_failed">Update check failed: %1$s</string>
+    <string name="update_available_title">New version: v%1$s</string>
+    <string name="update_available_message">A newer SkyDive Mobil is ready. You have v%1$s.</string>
+    <string name="update_download_install">Download and install</string>
+    <string name="update_later">Later</string>
+    <string name="update_downloading">Downloading v%1$s…</string>
+    <string name="update_downloading_pct">Downloading: %1$d%%</string>
+    <string name="update_installing">Downloaded. Opening the installer…</string>
+    <string name="update_install_permission">First allow installing unknown apps, then try again.</string>
+    <string name="update_permission_screen_failed">Could not open the permission screen: %1$s</string>
+    <string name="update_no_reply">GitHub did not reply (%1$d)</string>
+    <string name="update_unreadable">Could not read the release info</string>
+    <string name="update_connection_error">connection error</string>
+    <string name="update_corrupt">The downloaded file looks corrupt, try again.</string>
+    <string name="update_failed">Update failed: %1$s</string>
 </resources>

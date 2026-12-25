@@ -41,6 +41,8 @@ class MainActivity : AppCompatActivity() {
             ui.nav.selectedItemId = intent.getIntExtra(EXTRA_TAB, R.id.nav_home)
             // Ask for anything Android lets an app request directly, every time it's missing.
             if (!Setup.isDone(this, Setup.Item.MICROPHONE)) requestPermissions(Setup.PERMISSIONS, 1)
+            // Silent update check: a dialog appears only when a newer release exists.
+            UpdateUi.checkOnStart(this)
         }
     }
 

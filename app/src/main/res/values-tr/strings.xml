@@ -246,4 +246,33 @@
     <string name="steps_load_failed">Kaydedilen adımlar yüklenemedi.</string>
     <string name="no_steps">Bu görev için adım kaydedilmedi.</string>
     <string name="step_of">Adım %1$d / %2$d\n\n%3$s</string>
+    <!-- İmleç -->
+    <string name="cursor_tapping">tıklıyorum</string>
+    <string name="cursor_tapping_label">%1$s — tıklıyorum</string>
+    <string name="cursor_long_pressing">uzun basıyorum</string>
+    <string name="cursor_long_pressing_label">%1$s — uzun basıyorum</string>
+    <string name="cursor_swiping">kaydırıyorum</string>
+    <string name="cursor_typing">yazıyorum</string>
+    <string name="cursor_waiting_tap">senin tıklamanı bekliyorum</string>
+    <!-- Uygulama içi güncelleme -->
+    <string name="update_section_title">Güncellemeler</string>
+    <string name="update_current_version">Şu anki sürüm: %1$s</string>
+    <string name="update_check_button">Güncellemeleri kontrol et</string>
+    <string name="update_checking">Kontrol ediliyor…</string>
+    <string name="update_up_to_date">Güncelsin (v%1$s).</string>
+    <string name="update_check_failed">Güncelleme kontrolü başarısız: %1$s</string>
+    <string name="update_available_title">Yeni sürüm: v%1$s</string>
+    <string name="update_available_message">Daha yeni bir SkyDive Mobil hazır. Sende v%1$s var.</string>
+    <string name="update_download_install">İndir ve kur</string>
+    <string name="update_later">Sonra</string>
+    <string name="update_downloading">v%1$s indiriliyor…</string>
+    <string name="update_downloading_pct">İndiriliyor: %%%1$d</string>
+    <string name="update_installing">İndirildi. Kurulum ekranı açılıyor…</string>
+    <string name="update_install_permission">Önce \'bilinmeyen uygulamaları kurma\' iznini ver, sonra tekrar dene.</string>
+    <string name="update_permission_screen_failed">İzin ekranı açılamadı: %1$s</string>
+    <string name="update_no_reply">GitHub cevap vermedi (%1$d)</string>
+    <string name="update_unreadable">Sürüm bilgisi okunamadı</string>
+    <string name="update_connection_error">bağlantı hatası</string>
+    <string name="update_corrupt">İndirilen dosya bozuk görünüyor, tekrar dene.</string>
+    <string name="update_failed">Güncelleme hatası: %1$s</string>
 </resources>

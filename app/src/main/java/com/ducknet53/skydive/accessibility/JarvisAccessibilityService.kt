@@ -18,6 +18,7 @@ import android.os.SystemClock
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.annotation.RequiresApi
+import com.ducknet53.skydive.R
 import com.ducknet53.skydive.Settings
 import com.ducknet53.skydive.service.JarvisService
 import java.io.ByteArrayOutputStream
@@ -40,6 +41,19 @@ class JarvisAccessibilityService : AccessibilityService() {
 
     /** The floating bubble shown over other apps (tap to talk). */
     val bubble by lazy { com.ducknet53.skydive.ui.FloatingBubble(this) }
+
+    /** The black cursor that glides to each target before the action happens. */
+    private val cursor by lazy { CursorOverlay(this) }
+
+    /** Shows the cursor at [node]'s centre with an action label; never blocks the action on failure. */
+    private fun showCursor(node: AccessibilityNodeInfo, label: String) {
+        val b = Rect().also { node.getBoundsInScreen(it) }
+        if (!b.isEmpty) cursor.moveTo(b.exactCenterX(), b.exactCenterY(), label)
+    }
+
+    private fun tapLabel(label: String): String =
+        if (label.isBlank()) getString(R.string.cursor_tapping)
+        else getString(R.string.cursor_tapping_label, label.take(24))
 
     private val bubbleSetting = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         if (key == "bubble") bubble.refresh()
@@ -88,6 +102,7 @@ class JarvisAccessibilityService : AccessibilityService() {
     override fun onDestroy() {
         runCatching { island.hide() }
         runCatching { bubble.hide() }
+        runCatching { cursor.hide() }
         runCatching { getSharedPreferences("jarvis", MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(bubbleSetting) }
         runCatching { unregisterReceiver(lockWatcher) }
         if (instance === this) instance = null
@@ -166,11 +181,14 @@ class JarvisAccessibilityService : AccessibilityService() {
         val node = element(id)
         val label = node.text?.toString()?.ifBlank { null } ?: node.contentDescription?.toString().orEmpty()
         if (!canAct()) return "Task stopped."
+        if (SensitiveActions.needsConfirmation(label) && !confirmed && !node.isEditable)
+            return waitForUserTap(node, label, canAct)
+        showCursor(node, tapLabel(label))
+        if (!canAct()) return "Task stopped."
         if (node.isEditable) {
             return if (node.performAction(AccessibilityNodeInfo.ACTION_FOCUS) || node.performAction(AccessibilityNodeInfo.ACTION_CLICK))
                 "Tapped text field." else "Could not focus field."
         }
-        if (SensitiveActions.needsConfirmation(label) && !confirmed) return waitForUserTap(node, label, canAct)
         // Lists often make the row clickable, not the text inside it.
         var target: AccessibilityNodeInfo? = node
         while (target != null && !target.isClickable) target = target.parent
@@ -191,10 +209,16 @@ class JarvisAccessibilityService : AccessibilityService() {
     }
 
     /** Taps the screen point (x, y), for things the element list doesn't show (seen in a screenshot). */
-    fun tapPoint(x: Float, y: Float): String = if (tapAt(x, y)) "Tapped point." else "Tap failed."
+    fun tapPoint(x: Float, y: Float): String {
+        cursor.moveTo(x, y, tapLabel(labelAt(x, y)))
+        return if (tapAt(x, y)) "Tapped point." else "Tap failed."
+    }
 
     fun longPress(id: Int): String {
         val node = element(id)
+        val label = node.text?.toString()?.ifBlank { null } ?: node.contentDescription?.toString().orEmpty()
+        showCursor(node, if (label.isBlank()) getString(R.string.cursor_long_pressing)
+            else getString(R.string.cursor_long_pressing_label, label.take(24)))
         var target: AccessibilityNodeInfo? = node
         while (target != null && !target.isLongClickable) target = target.parent
         if (target != null && target.performAction(AccessibilityNodeInfo.ACTION_LONG_CLICK)) return "Long-pressed [$id]."
@@ -203,8 +227,10 @@ class JarvisAccessibilityService : AccessibilityService() {
             "Long-pressed [$id]." else "Long press failed."
     }
 
-    fun swipe(x1: Float, y1: Float, x2: Float, y2: Float, durationMs: Long): Boolean =
-        gesture(Path().apply { moveTo(x1, y1); lineTo(x2, y2) }, durationMs)
+    fun swipe(x1: Float, y1: Float, x2: Float, y2: Float, durationMs: Long): Boolean {
+        cursor.sweep(x1, y1, x2, y2, getString(R.string.cursor_swiping))
+        return gesture(Path().apply { moveTo(x1, y1); lineTo(x2, y2) }, durationMs)
+    }
 
     private fun gesture(path: Path, durationMs: Long): Boolean {
         requireUnlocked()
@@ -226,6 +252,7 @@ class JarvisAccessibilityService : AccessibilityService() {
         while (!target.isClickable) target = target.parent ?: return SensitiveActions.MANUAL
         val pending = ReviewedClick(target)
         review = pending
+        showCursor(target, getString(R.string.cursor_waiting_tap))
         try {
             android.os.Handler(mainLooper).post {
                 if (canAct() && review === pending) android.widget.Toast.makeText(this,
@@ -248,6 +275,7 @@ class JarvisAccessibilityService : AccessibilityService() {
         val item = ScreenItem(id, (node.contentDescription ?: node.text)?.toString().orEmpty(), node.isClickable)
         check(node.packageName == YouTubeAction.packageName && YouTubeAction.pickResult(listOf(item)) == item &&
             YouTubeAction.titleOf(item) == title) { "Video result changed." }
+        showCursor(node, tapLabel(title))
         return if (node.performAction(AccessibilityNodeInfo.ACTION_CLICK)) "Tapped video." else "Tap failed."
     }
 
@@ -261,6 +289,7 @@ class JarvisAccessibilityService : AccessibilityService() {
             ?: error("No text field is focused. Tap the field first, or pass its element_id.")
         val node = element(target)
         check(node.isEditable) { "Element [$target] is not a text field." }
+        showCursor(node, getString(R.string.cursor_typing))
         if (!node.isFocused) node.performAction(AccessibilityNodeInfo.ACTION_FOCUS)
         val args = Bundle().apply { putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, text) }
         if (!node.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, args)) return "Could not type into that element (is it a text field?)."
