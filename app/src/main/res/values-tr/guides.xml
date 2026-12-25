@@ -1,0 +1,14 @@
+<resources>
+    <string name="guide_topics">“Yazı boyutunu nasıl değiştiririm göster”, “koyu modu kullan” veya “Saat bildirimlerini değiştir” demeyi dene.</string>
+    <string name="guide_name_app">Değiştirmek istediğin uygulamanın adını söyle. Örneğin: “Saat bildirimlerini nasıl değiştiririm göster”.</string>
+    <string name="guide_dark">Ayarını değiştirmek için vurgulanan Koyu tema denetimine dokun.</string>
+    <string name="guide_dark_find">Ekran bölümünde Koyu tema veya Koyu mod seçeneğine kaydır.</string>
+    <string name="guide_font_page">Yazı boyutu ayarlarını açmak için vurgulanan satıra dokun.</string>
+    <string name="guide_font_find">Yazı tipi boyutu veya Ekran boyutu ve metin seçeneğini ara. Gerekirse kaydır.</string>
+    <string name="guide_font_slider">Önizleme rahat okunana kadar vurgulanan Yazı tipi boyutu kaydırıcısını sürükle.</string>
+    <string name="guide_notifications">Bu uygulamanın bildirimlerine izin vermek veya sessize almak için vurgulanan düğmeye dokun.</string>
+    <string name="guide_notifications_find">Bu uygulamanın bildirimleri için ana düğmeyi ara.</string>
+    <string name="guide_changed">Ayar değişti. Bu ekrandan tekrar düzenleyebilirsin.</string>
+    <string name="guide_unavailable">Bu telefonda o Ayarlar sayfasını açamadım.</string>
+    <string name="guide_ended">Kılavuz sona erdi.</string>
+</resources>

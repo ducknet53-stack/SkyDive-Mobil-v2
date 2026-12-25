@@ -1,0 +1,22 @@
+<resources>
+    <string name="share_to_jarvis">SkyDive ile paylaş</string>
+    <string name="share_passage">Paylaşılan metin</string>
+    <string name="share_read">Sesli oku</string>
+    <string name="share_summarize">Özetle</string>
+    <string name="share_reply">Yanıt taslağı yaz</string>
+    <string name="share_summary">Özet</string>
+    <string name="share_draft">Yanıt taslağı</string>
+    <string name="share_copy">Kopyala</string>
+    <string name="share_copied">Kopyalandı.</string>
+    <string name="share_empty">Başka bir uygulamada metin seçip SkyDive ile paylaş.</string>
+    <string name="share_too_long">En fazla 64.000 karakter seçip tekrar paylaş.</string>
+    <string name="share_unlock">Devam etmek için telefonunun kilidini aç.</string>
+    <string name="share_need_voice">Çevrimdışı modda sesli okumak için SkyDive Ayarları’ndan Kokoro sesini indir.</string>
+    <string name="share_voice_failed">Ses bu metni okuyamadı. SkyDive’daki ses ayarlarını kontrol et.</string>
+    <string name="share_reading">Sesli okunuyor…</string>
+    <string name="share_summarizing">Özetleniyor…</string>
+    <string name="share_drafting">Yanıt taslağı yazılıyor…</string>
+    <string name="share_need_model">Cihazdaki model yanıt veremedi. SkyDive Ayarları’nda etkin ve indirilmiş olduğunu kontrol et veya daha kısa bir seçim dene.</string>
+    <string name="share_model_failed">Hiçbir model yanıt vermedi. Model ayarlarını kontrol et veya daha kısa bir seçim dene.</string>
+    <string name="share_stopped">Durduruldu.</string>
+</resources>

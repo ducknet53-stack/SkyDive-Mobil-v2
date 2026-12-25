@@ -1,0 +1,19 @@
+<resources>
+    <string name="plan_create">Etkinlik oluştur</string>
+    <string name="plan_review">Planını gözden geçir</string>
+    <string name="plan_title">Etkinlik başlığı</string>
+    <string name="plan_place">Konum</string>
+    <string name="plan_packing">Yanına alınacaklar</string>
+    <string name="plan_choose_date">Tarih seç</string>
+    <string name="plan_choose_time">Yerel saat seç</string>
+    <string name="plan_confirm_date">Tarihi onayla · %1$s</string>
+    <string name="plan_confirm_time">“%1$s” için yerel saat seç</string>
+    <string name="plan_open">Etkinliği takvimde aç</string>
+    <string name="plan_reminder">Hazırlık hatırlatıcısı taslağı · 30 dk önce</string>
+    <string name="plan_bring">%1$s getir</string>
+    <string name="plan_calendar_review">Her taslağı gözden geçir, istediğin uyarıyı seç ve takvimine kaydet.</string>
+    <string name="plan_no_calendar">Hiçbir takvim uygulaması bu taslağı açamadı. Düzenlemelerin hâlâ burada.</string>
+    <string name="plan_clock_gap">Saatler bu yerel saati atlıyor. Başka bir saat seç.</string>
+    <string name="plan_clock_overlap">Bu saat iki kez yaşanıyor. UTC farkını seç.</string>
+    <string name="plan_reopen">Mesajı gözden geçirmek için Etkinlik oluştur ekranını tekrar aç.</string>
+</resources>

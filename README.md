@@ -1,3 +1,21 @@
+# SkyDive Mobil
+
+> **Türkçe fork notu:** SkyDive Mobil, [judejulius/jarvis](https://github.com/judejulius/jarvis)
+> projesinin bir fork'udur ve **GPL-3.0** lisansıyla dağıtılır (bkz. `LICENSE` ve `NOTICE`;
+> upstream atıfı aşağıda korunmuştur). Bu fork'ta yapılan değişiklikler:
+>
+> - Uygulama adı **SkyDive Mobil**, paket adı `com.ducknet53.skydive`, sürüm 2.0.0
+> - Tam Türkçe arayüz (`values-tr`) ve Türkçe sesli komut/cevap varsayılanı
+>   (Google ses tanıma `tr-TR`, sistem TTS `tr-TR`, model Türkçe cevap verir)
+> - Groq (ücretsiz) sağlayıcısı ilk/varsayılan öneri
+> - İngilizce çevrimdışı model indirmeleri (175 MB) artık varsayılan akışta zorunlu değil;
+>   uyandırma sözü teknik olarak İngilizce **"Hey Jarvis"** olarak kalır
+> - İmza ortam değişkenleri `SKYDIVE_KEYSTORE*` olarak yeniden adlandırıldı
+>
+> Aşağıdaki metin upstream Jarvis README'sidir.
+
+---
+
 <div align="center">
 
 <img src="docs/images/icon.png" alt="Jarvis" width="96" />

@@ -7,15 +7,15 @@ plugins {
 }
 
 android {
-    namespace = "com.jarvis.assistant"
+    namespace = "com.ducknet53.skydive"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.jarvis.assistant"
+        applicationId = "com.ducknet53.skydive"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 20
+        versionName = "2.0.0"
     }
 
     splits {
@@ -29,14 +29,14 @@ android {
 
     // Release signing comes from environment variables (set by the release workflow from repository
     // secrets). Without them, release builds are unsigned and only debug builds can be installed.
-    val keystore = System.getenv("JARVIS_KEYSTORE")
+    val keystore = System.getenv("SKYDIVE_KEYSTORE")
     signingConfigs {
         if (keystore != null) {
             create("release") {
                 storeFile = file(keystore)
-                storePassword = System.getenv("JARVIS_KEYSTORE_PASSWORD")
-                keyAlias = System.getenv("JARVIS_KEY_ALIAS")
-                keyPassword = System.getenv("JARVIS_KEY_PASSWORD")
+                storePassword = System.getenv("SKYDIVE_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("SKYDIVE_KEY_ALIAS")
+                keyPassword = System.getenv("SKYDIVE_KEY_PASSWORD")
             }
         }
     }
@@ -47,7 +47,7 @@ android {
             if (keystore != null) signingConfig = signingConfigs.getByName("release")
         }
     }
-    // Lists the app's languages so Android 13+ offers Jarvis under Settings > Apps > Language.
+    // Lists the app's languages so Android 13+ offers SkyDive Mobil under Settings > Apps > Language.
     androidResources {
         generateLocaleConfig = true
     }
@@ -126,7 +126,7 @@ dependencies {
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     // Claude (official Anthropic Java SDK)
     implementation("com.anthropic:anthropic-java:2.34.0")
-    // Kokoro voice, "Hey Jarvis" and offline speech recognition: the official sherpa-onnx Android build,
+    // Kokoro voice, "Hey Jarvis" wake word and offline speech recognition: the official sherpa-onnx Android build,
     // downloaded on the first build (too big to keep in git).
     implementation(files(sherpaAar).builtBy(fetchSherpaOnnx))
     implementation("org.apache.commons:commons-compress:1.27.1")
